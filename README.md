@@ -5,7 +5,7 @@
 Acceptable values are latest or any semantic version string like `v1.15.0`. Use this action in workflow to define which version of kubectl will be used.
 
 ```yaml
-- uses: azure/setup-kubectl@v4
+- uses: azure/setup-kubectl@v4.1
   with:
      version: '<version>' # default is latest stable
      url: https://dl.k8s.io/release/${version}/bin/linux/${arch}/kubectl # custom download url
