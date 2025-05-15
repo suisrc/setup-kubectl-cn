@@ -9,7 +9,10 @@ export function getKubectlArch(): string {
    return arch
 }
 
-export function getkubectlDownloadURL(version: string, arch: string): string {
+export function getkubectlDownloadURL(version: string, arch: string, url: string = ''): string {
+   if (url != '') {
+      return url.replace('${version}', version).replace('${arch}', arch)
+   }
    switch (os.type()) {
       case 'Linux':
          return `https://dl.k8s.io/release/${version}/bin/linux/${arch}/kubectl`

@@ -5,6 +5,10 @@ inputs:
       description: 'Version of kubectl'
       required: true
       default: 'latest'
+   url:
+      description: 'Url of kubectl'
+      required: false
+      default: ''
 outputs:
    kubectl-path:
       description: 'Path to the cached kubectl binary'

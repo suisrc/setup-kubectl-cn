@@ -18,10 +18,11 @@ const stableVersionUrl =
 
 export async function run() {
    let version = core.getInput('version', {required: true})
+   let toolurl = core.getInput('url', {required: false})
    if (version.toLocaleLowerCase() === 'latest') {
       version = await getStableKubectlVersion()
    }
-   const cachedPath = await downloadKubectl(version)
+   const cachedPath = await downloadKubectl(version, toolurl)
 
    core.addPath(path.dirname(cachedPath))
 
@@ -48,14 +49,14 @@ export async function getStableKubectlVersion(): Promise<string> {
    )
 }
 
-export async function downloadKubectl(version: string): Promise<string> {
+export async function downloadKubectl(version: string, toolurl: string = ''): Promise<string> {
    let cachedToolpath = toolCache.find(kubectlToolName, version)
    let kubectlDownloadPath = ''
    const arch = getKubectlArch()
    if (!cachedToolpath) {
       try {
          kubectlDownloadPath = await toolCache.downloadTool(
-            getkubectlDownloadURL(version, arch)
+            getkubectlDownloadURL(version, arch, toolurl)
          )
       } catch (exception) {
          if (
